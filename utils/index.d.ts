@@ -27,3 +27,8 @@ export type ExpectValidArgs<FUNC extends (...args: any[]) => any, ARGS extends a
   : false
 
 export type UnionToIntersection<U> = (U extends any ? (k: U) => void : never) extends (k: infer I) => void ? I : never
+
+type cases = [
+  IsTrue<Equal<MyPick<Todo, 'title'>, { title: string }>>,
+  IsFalse<Equal<1, 2>>,
+]
