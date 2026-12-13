@@ -1,5 +1,18 @@
 import type { Equal, Expect } from '@type-challenges/utils'
 
+/*
+*
+* If we have a type which is a wrapped type like Promise, 
+* how can we get the type which is inside the wrapped type?
+*
+* For example: if we have `Promise<ExampleType>` how to get ExampleType?
+*
+*/
+
+type MyAwaited<T> = T extends Promise<infer U> ? MyAwaited<U> : T
+
+type Result<T> = MyAwaited<Promise<T>> // string
+
 type X = Promise<string>
 type Y = Promise<{ field: number }>
 type Z = Promise<Promise<string | number>>
