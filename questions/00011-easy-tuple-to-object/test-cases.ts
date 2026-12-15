@@ -7,11 +7,9 @@ const sym2 = Symbol(2)
 const tupleSymbol = [sym1, sym2] as const
 const tupleMix = [1, '2', 3, '4', sym1] as const
 
-type Test = TupleToObject<typeof tuple>;
+type TupleToObject<T extends readonly any[]> = any
 
-type TupleToObject<T extends readonly PropertyKey[]> = {
-  [Key in T[number]]: Key
-}
+type Test = TupleToObject<typeof tuple>;
 
 type cases = [
   Expect<Equal<TupleToObject<typeof tuple>, { 'tesla': 'tesla', 'model 3': 'model 3', 'model X': 'model X', 'model Y': 'model Y' }>>,
