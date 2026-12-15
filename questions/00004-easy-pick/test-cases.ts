@@ -1,7 +1,7 @@
 import type { Equal, Expect } from '@type-challenges/utils'
 
 type MyPick<T, K extends keyof T> = {
-  [Key in K]: T[Key];
+  [Key in K]: T[Key]
 };
 
 type Test1 = MyPick<Todo, 'title'>
