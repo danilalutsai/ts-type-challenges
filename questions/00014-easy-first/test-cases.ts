@@ -1,6 +1,10 @@
 import type { Equal, Expect } from '@type-challenges/utils'
 
-type First<T extends any[]> = any
+type First<T extends unknown[]> = T extends [] ? never : T[0]
+
+function first<T extends unknown[]>(list: T) {
+  return list.length === 0 ? null : list[0]
+}
 
 type cases = [
   Expect<Equal<First<[3, 2, 1]>, 3>>,
