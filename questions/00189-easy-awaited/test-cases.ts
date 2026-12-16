@@ -9,9 +9,12 @@ import type { Equal, Expect } from '@type-challenges/utils'
 *
 */
 
-type MyAwaited<T> = T extends Promise<infer U> ? MyAwaited<U> : T
+type MyAwaited<T> = T extends PromiseLike<infer U> ? MyAwaited<U> : T
 
-type Result<T> = MyAwaited<Promise<T>> // string
+type ItemOf<T> = T extends (infer Item)[] ? Item : never
+type A = ItemOf<string[]>
+
+type Test<T> = MyAwaited<Promise<T>> // string
 
 type X = Promise<string>
 type Y = Promise<{ field: number }>
