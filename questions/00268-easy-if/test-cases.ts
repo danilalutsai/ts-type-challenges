@@ -1,8 +1,8 @@
 import type { Equal, Expect } from '@type-challenges/utils'
 
-type If<C extends boolean, T, F> = C extends true ? T : F
-
 type Test = If<true, 'a', 'b'>;
+
+type If<C extends boolean, T, F> = C extends true ? T : F
 
 type cases = [
   Expect<Equal<If<true, 'a', 'b'>, 'a'>>,
