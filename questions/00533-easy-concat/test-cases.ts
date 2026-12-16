@@ -2,7 +2,13 @@ import type { Equal, Expect } from '@type-challenges/utils'
 
 const tuple = [1] as const
 
-type Concat<T extends readonly any[], U extends readonly any[]> = [...T, ...U];
+type Concat<T extends readonly unknown[], U extends readonly unknown[]> = [...T, ...U]
+
+function concat(a: unknown[], b: unknown[]) {
+  return [...a, ...b];
+}
+
+console.log(concat([1,2,3], [4,5,6]));
 
 type cases = [
   Expect<Equal<Concat<[], []>, []>>,
