@@ -1,7 +1,12 @@
 import type { Equal, Expect } from '@type-challenges/utils'
 
-type MyExclude<T, U> = T extends U ? never : T
-type Result = MyExclude<'a' | 'b' | 'c', 'a'> // 'b' | 'c'
+function myExclude(all: unknown[], remove: unknown[]) {
+  return all.filter((piece) => remove.includes(piece));
+}
+
+type MyExclude<T, U> = any
+
+type Test = MyExclude<'a' | 'b' | 'c', 'a'>
 
 type cases = [
   Expect<Equal<MyExclude<'a' | 'b' | 'c', 'a'>, 'b' | 'c'>>,
