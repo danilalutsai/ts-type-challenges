@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type test_sudoku_1_actual = SudokuSolved<[
   [[1, 2, 3], [5, 6, 7], [4, 8, 9]],
@@ -10,7 +10,7 @@ type test_sudoku_1_actual = SudokuSolved<[
   [[2, 3, 1], [6, 4, 5], [7, 9, 8]],
   [[9, 7, 8], [2, 3, 1], [6, 4, 5]],
   [[6, 4, 5], [9, 7, 8], [2, 3, 1]],
-]>
+]>;
 
 type test_sudoku_2_actual = SudokuSolved<[
   [[7, 1, 5], [4, 3, 8], [6, 9, 2]],
@@ -22,7 +22,7 @@ type test_sudoku_2_actual = SudokuSolved<[
   [[5, 9, 1], [6, 7, 3], [2, 4, 8]],
   [[2, 6, 3], [8, 9, 4], [5, 7, 1]],
   [[8, 7, 4], [5, 1, 2], [3, 6, 9]],
-]>
+]>;
 
 type test_sudoku_3_actual = SudokuSolved<[
   [[3, 9, 2], [7, 5, 1], [8, 6, 4]],
@@ -34,7 +34,7 @@ type test_sudoku_3_actual = SudokuSolved<[
   [[2, 1, 4], [9, 3, 5], [6, 8, 7]],
   [[9, 6, 5], [4, 8, 7], [1, 3, 2]],
   [[8, 3, 7], [1, 6, 2], [9, 4, 5]],
-]>
+]>;
 
 type test_sudoku_4_actual = SudokuSolved<[
   [[1, 2, 3], [5, 6, 7], [4, 8, 9]],
@@ -46,7 +46,7 @@ type test_sudoku_4_actual = SudokuSolved<[
   [[2, 3, 1], [6, 4, 5], [8, 9, 4]],
   [[9, 7, 8], [2, 3, 1], [6, 4, 5]],
   [[6, 4, 5], [9, 7, 8], [2, 3, 1]],
-]>
+]>;
 
 type test_sudoku_5_actual = SudokuSolved<[
   [[7, 1, 5], [4, 3, 8], [6, 9, 2]],
@@ -58,7 +58,7 @@ type test_sudoku_5_actual = SudokuSolved<[
   [[5, 9, 1], [6, 2, 3], [2, 4, 8]],
   [[2, 6, 3], [8, 9, 4], [5, 7, 1]],
   [[8, 7, 4], [5, 1, 2], [3, 6, 9]],
-]>
+]>;
 
 type test_sudoku_6_actual = SudokuSolved<[
   [[8, 9, 7], [3, 6, 1], [1, 4, 5]],
@@ -70,7 +70,7 @@ type test_sudoku_6_actual = SudokuSolved<[
   [[7, 5, 1], [2, 3, 8], [4, 9, 6]],
   [[9, 6, 8], [7, 5, 4], [3, 1, 2]],
   [[2, 4, 3], [9, 1, 6], [7, 5, 8]],
-]>
+]>;
 
 type test_sudoku_7_actual = SudokuSolved<[
   [[1, 2, 3], [5, 6, 7], [4, 8, 9]],
@@ -82,7 +82,7 @@ type test_sudoku_7_actual = SudokuSolved<[
   [[4, 8, 9], [1, 2, 3], [5, 6, 7]],
   [[8, 9, 1], [2, 3, 5], [6, 7, 4]],
   [[9, 1, 2], [3, 5, 6], [7, 4, 8]],
-]>
+]>;
 
 type test_sudoku_8_actual = SudokuSolved<[
   [[3, 9, 2], [7, 5, 1], [8, 6, 4]],
@@ -94,7 +94,7 @@ type test_sudoku_8_actual = SudokuSolved<[
   [[3, 9, 2], [7, 5, 1], [8, 6, 4]],
   [[3, 9, 2], [7, 5, 1], [8, 6, 4]],
   [[3, 9, 2], [7, 5, 1], [8, 6, 4]],
-]>
+]>;
 
 type cases = [
   Expect<Equal<test_sudoku_1_actual, true>>,
@@ -105,4 +105,4 @@ type cases = [
   Expect<Equal<test_sudoku_6_actual, false>>,
   Expect<Equal<test_sudoku_7_actual, false>>,
   Expect<Equal<test_sudoku_8_actual, false>>,
-]
+];

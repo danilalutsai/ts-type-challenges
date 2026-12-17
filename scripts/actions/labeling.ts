@@ -1,24 +1,24 @@
-import type { Action } from '../types'
+import type { Action } from '../types';
 
 const action: Action = async (github, context, core) => {
-  const payload = context.payload
-  const issue = payload.issue
+  const payload = context.payload;
+  const issue = payload.issue;
 
   if (!issue)
-    return
+    return;
 
   const labels: string[] = (issue.labels || [])
     .map((i: any) => i && i.name)
-    .filter(Boolean)
+    .filter(Boolean);
 
   if (labels.includes('answer')) {
-    const match = issue.title.match(/^(\d+) - /)
+    const match = issue.title.match(/^(\d+) - /);
     if (match && match[1]) {
-      const no = Number(match[1])
+      const no = Number(match[1]);
       if (Number.isNaN(no))
-        return
+        return;
 
-      const name = no.toString()
+      const name = no.toString();
 
       if (labels.includes('trigger-bot')) {
         await github.rest.issues.removeLabel({
@@ -26,18 +26,18 @@ const action: Action = async (github, context, core) => {
           owner: context.repo.owner,
           repo: context.repo.repo,
           name: 'trigger-bot',
-        })
+        });
       }
 
       if (labels.includes(name))
-        return
+        return;
 
       try {
         await github.rest.issues.getLabel({
           owner: context.repo.owner,
           repo: context.repo.repo,
           name,
-        })
+        });
       }
       catch {
         await github.rest.issues.createLabel({
@@ -45,7 +45,7 @@ const action: Action = async (github, context, core) => {
           repo: context.repo.repo,
           name,
           color: 'ffffff',
-        })
+        });
       }
 
       await github.rest.issues.addLabels({
@@ -53,12 +53,12 @@ const action: Action = async (github, context, core) => {
         owner: context.repo.owner,
         repo: context.repo.repo,
         labels: [name],
-      })
+      });
     }
   }
   else {
-    core.info('No matched labels, skipped')
+    core.info('No matched labels, skipped');
   }
-}
+};
 
-export default action
+export default action;

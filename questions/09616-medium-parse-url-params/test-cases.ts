@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<ParseUrlParams<''>, never>>,
@@ -7,4 +7,4 @@ type cases = [
   Expect<Equal<ParseUrlParams<'posts/:id/'>, 'id'>>,
   Expect<Equal<ParseUrlParams<'posts/:id/:user'>, 'id' | 'user'>>,
   Expect<Equal<ParseUrlParams<'posts/:id/:user/like'>, 'id' | 'user'>>,
-]
+];

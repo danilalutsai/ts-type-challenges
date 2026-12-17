@@ -1,9 +1,9 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
-type First<T extends unknown[]> = T extends [] ? never : T[0]
+type First<T extends unknown[]> = T extends [] ? never : T[0];
 
 function first<T extends unknown[]>(list: T) {
-  return list.length === 0 ? null : list[0]
+  return list.length === 0 ? null : list[0];
 }
 
 type cases = [
@@ -11,11 +11,11 @@ type cases = [
   Expect<Equal<First<[() => 123, { a: string }]>, () => 123>>,
   Expect<Equal<First<[]>, never>>,
   Expect<Equal<First<[undefined]>, undefined>>,
-]
+];
 
 type errors = [
   // @ts-expect-error
   First<'notArray'>,
   // @ts-expect-error
   First<{ 0: 'arrayLike' }>,
-]
+];

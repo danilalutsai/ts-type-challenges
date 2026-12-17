@@ -1,11 +1,11 @@
-import type { Quiz } from '../../types'
-import type { SupportedLocale } from '../../locales'
-import { defaultLocale, t } from '../../locales'
-import { toCommentBlock } from './toCommentBlock'
-import { toInfoHeader } from './toInfoHeader'
-import { toLinks } from './toLinks'
-import { toDivider } from './toDivider'
-import { toFooter } from './toFooter'
+import type { Quiz } from '../../types';
+import type { SupportedLocale } from '../../locales';
+import { defaultLocale, t } from '../../locales';
+import { toCommentBlock } from './toCommentBlock';
+import { toInfoHeader } from './toInfoHeader';
+import { toLinks } from './toLinks';
+import { toDivider } from './toDivider';
+import { toFooter } from './toFooter';
 
 export function formatToCode(quiz: Quiz, locale: SupportedLocale) {
   return `${toCommentBlock(
@@ -22,5 +22,5 @@ export function formatToCode(quiz: Quiz, locale: SupportedLocale) {
     (quiz.tests || '').trim()
   }\n${
     toDivider(t(locale, 'divider.further-steps'))
-  }${toCommentBlock(toFooter(quiz, locale))}`
+  }${toCommentBlock(toFooter(quiz, locale))}`;
 }

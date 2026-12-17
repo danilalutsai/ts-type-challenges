@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<Join<['a', 'p', 'p', 'l', 'e'], '-'>, 'a-p-p-l-e'>>,
@@ -7,4 +7,4 @@ type cases = [
   Expect<Equal<Join<['o'], 'u'>, 'o'>>,
   Expect<Equal<Join<[], 'u'>, ''>>,
   Expect<Equal<Join<['1', '1', '1']>, '1,1,1'>>,
-]
+];

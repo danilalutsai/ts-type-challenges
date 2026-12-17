@@ -1,4 +1,4 @@
-import type { Equal, Expect, ExpectFalse } from '@type-challenges/utils'
+import type { Equal, Expect, ExpectFalse } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<PermutationsOfTuple<[]>, []>>,
@@ -23,4 +23,4 @@ type cases = [
     | [unknown, number, 1]
   >>,
   ExpectFalse<Equal<PermutationsOfTuple<[ 1, number, unknown ]>, [unknown]>>,
-]
+];

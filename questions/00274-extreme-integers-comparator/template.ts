@@ -4,4 +4,4 @@ enum Comparison {
   Lower,
 }
 
-type Comparator<A extends number, B extends number> = any
+type Comparator<A extends number, B extends number> = any;

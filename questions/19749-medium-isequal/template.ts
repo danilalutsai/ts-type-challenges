@@ -1,1 +1,1 @@
-type IsEqual<X, Y> = any
+type IsEqual<X, Y> = any;

@@ -1,18 +1,18 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type Length<T extends readonly unknown[]> = T['length'];
 
 function length<T>(list: readonly unknown[]): number {
-  return list.length
+  return list.length;
 }
 
-const tesla = ['tesla', 'model 3', 'model X', 'model Y'] as const
+const tesla = ['tesla', 'model 3', 'model X', 'model Y'] as const;
 
-const spaceX = ['FALCON 9', 'FALCON HEAVY', 'DRAGON', 'STARSHIP', 'HUMAN SPACEFLIGHT'] as const
-const spaceY = ['FALCON 9', 'FALCON HEAVY', 'DRAGON', 'STARSHIP', 'HUMAN SPACEFLIGHT']
+const spaceX = ['FALCON 9', 'FALCON HEAVY', 'DRAGON', 'STARSHIP', 'HUMAN SPACEFLIGHT'] as const;
+const spaceY = ['FALCON 9', 'FALCON HEAVY', 'DRAGON', 'STARSHIP', 'HUMAN SPACEFLIGHT'];
 
-type X = Length<typeof spaceX>
-type Y = Length<typeof spaceY>
+type X = Length<typeof spaceX>;
+type Y = Length<typeof spaceY>;
 
 type cases = [
   Expect<Equal<Length<typeof tesla>, 4>>,
@@ -23,4 +23,4 @@ type cases = [
   Length<5>,
   // @ts-expect-error
   Length<'hello world'>,
-]
+];

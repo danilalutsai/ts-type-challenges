@@ -1,6 +1,6 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
-type ExtractValuesOfTuple<T extends any[]> = T[keyof T & number]
+type ExtractValuesOfTuple<T extends any[]> = T[keyof T & number];
 
 type cases = [
   Expect<Equal<UnionToTuple<'a' | 'b'>['length'], 2>>,
@@ -14,4 +14,4 @@ type cases = [
   Expect<Equal<ExtractValuesOfTuple<UnionToTuple<[{ a: 1 }] | 1>>, [{ a: 1 }] | 1>>,
   Expect<Equal<ExtractValuesOfTuple<UnionToTuple<never>>, never>>,
   Expect<Equal<ExtractValuesOfTuple<UnionToTuple<'a' | 'b' | 'c' | 1 | 2 | 'd' | 'e' | 'f' | 'g'>>, 'f' | 'e' | 1 | 2 | 'g' | 'c' | 'd' | 'a' | 'b'>>,
-]
+];

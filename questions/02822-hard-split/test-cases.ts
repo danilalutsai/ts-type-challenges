@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<Split<'Hi! How are you?'>, ['Hi! How are you?']>>,
@@ -11,4 +11,4 @@ type cases = [
   Expect<Equal<Split<'', 'z'>, ['']>>,
   Expect<Equal<Split<''>, ['']>>,
   Expect<Equal<Split<string, 'whatever'>, string[]>>,
-]
+];

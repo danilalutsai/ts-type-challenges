@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<Square<0>, 0>>,
@@ -13,4 +13,4 @@ type cases = [
   Expect<Equal<Square<-5>, 25>>,
   Expect<Equal<Square<-31>, 961>>,
   Expect<Equal<Square<-50>, 2500>>,
-]
+];

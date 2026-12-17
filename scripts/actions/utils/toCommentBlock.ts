@@ -5,5 +5,5 @@ export const toCommentBlock = function (text: string) {
       .split('\n')
       .map(i => i.trim() ? `  ${i}`.trimEnd() : '')
       .join('\n')
-  }\n*/\n`
-}
+  }\n*/\n`;
+};

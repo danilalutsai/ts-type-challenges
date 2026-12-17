@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<FindAll<'Collection of TypeScript type challenges', 'Type'>, [14]>>,
@@ -8,4 +8,4 @@ type cases = [
   Expect<Equal<FindAll<'', ''>, []>>,
   Expect<Equal<FindAll<'AAAA', 'A'>, [0, 1, 2, 3]>>,
   Expect<Equal<FindAll<'AAAA', 'AA'>, [0, 1, 2]>>,
-]
+];

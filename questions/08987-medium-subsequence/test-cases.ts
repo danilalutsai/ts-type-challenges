@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<Subsequence<[1, 2]>, [] | [1] | [2] | [1, 2]>>,
@@ -16,4 +16,4 @@ type cases = [
   Expect<Equal<Subsequence<['x', 'y']>, [] |
   ['x'] | ['y'] |
   ['x', 'y'] >>,
-]
+];

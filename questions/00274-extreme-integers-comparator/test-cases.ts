@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<Comparator<5, 5>, Comparison.Equal>>,
@@ -37,4 +37,4 @@ type cases = [
   Expect<Equal<Comparator<3.1415, 3.1414>, Comparison.Greater>>,
   Expect<Equal<Comparator<0, 3.1414>, Comparison.Lower>>,
   Expect<Equal<Comparator<31.415, 3.1415>, Comparison.Greater>>,
-]
+];

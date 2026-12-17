@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<EndsWith<'abc', 'bc'>, true>>,
@@ -7,4 +7,4 @@ type cases = [
   Expect<Equal<EndsWith<'abc', 'ac'>, false>>,
   Expect<Equal<EndsWith<'abc', ''>, true>>,
   Expect<Equal<EndsWith<'abc', ' '>, false>>,
-]
+];

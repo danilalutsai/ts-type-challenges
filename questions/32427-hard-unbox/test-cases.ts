@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   // Base cases
@@ -37,4 +37,4 @@ type cases = [
   Expect<Equal<Unbox<Promise<Promise<Promise<number>>>, 2>, Promise<number>>>,
   Expect<Equal<Unbox<Promise<Promise<Promise<number>>>, 3>, number>>,
   Expect<Equal<Unbox<Promise<Promise<Promise<number>>>, 4>, number>>,
-]
+];

@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<IsUnion<string>, false>>,
@@ -14,4 +14,4 @@ type cases = [
   Expect<Equal<IsUnion<string | any>, false>>,
   Expect<Equal<IsUnion<string | 'a'>, false>>,
   Expect<Equal<IsUnion<never>, false>>,
-]
+];

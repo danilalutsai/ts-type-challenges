@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<
@@ -21,4 +21,4 @@ type cases = [
     BinaryAdd<[1, 0, 1, 0, 1, 1, 1, 0], [1, 0, 0, 0, 1, 1, 0, 0]>,
     [1, 0, 0, 1, 1, 1, 0, 1, 0]
   >>,
-]
+];

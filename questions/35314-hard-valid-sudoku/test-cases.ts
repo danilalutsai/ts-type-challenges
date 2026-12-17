@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type Matrix0 = [
   [9, 5, 7, 8, 4, 6, 1, 3, 2],
@@ -10,7 +10,7 @@ type Matrix0 = [
   [4, 6, 8, 3, 1, 9, 7, 2, 5],
   [5, 2, 3, 4, 8, 7, 9, 1, 6],
   [7, 1, 9, 2, 6, 5, 3, 8, 4],
-]
+];
 
 type Matrix1 = [
   [8, 3, 6, 9, 5, 1, 7, 4, 2],
@@ -22,7 +22,7 @@ type Matrix1 = [
   [9, 4, 3, 6, 8, 7, 2, 5, 1],
   [6, 5, 8, 3, 1, 2, 4, 9, 7],
   [1, 2, 7, 5, 9, 4, 3, 6, 8],
-]
+];
 
 type Matrix2 = [
   [8, 3, 6, 9, 5, 1, 7, 4, 2],
@@ -34,7 +34,7 @@ type Matrix2 = [
   [9, 4, 3, 6, 8, 7, 2, 5, 1],
   [6, 5, 8, 3, 1, 2, 4, 9, 7],
   [1, 2, 7, 5, 9, 4, 3, 6, 8],
-]
+];
 
 type Matrix3 = [
   [1, 2, 3, 4, 5, 6, 7, 8, 9],
@@ -46,11 +46,11 @@ type Matrix3 = [
   [7, 8, 9, 1, 2, 3, 4, 5, 6],
   [8, 9, 1, 2, 3, 4, 5, 6, 7],
   [9, 1, 2, 3, 4, 5, 6, 7, 8],
-]
+];
 
 type cases = [
   Expect<Equal<ValidSudoku<Matrix0>, true>>,
   Expect<Equal<ValidSudoku<Matrix1>, true>>,
   Expect<Equal<ValidSudoku<Matrix2>, false>>,
   Expect<Equal<ValidSudoku<Matrix3>, false>>,
-]
+];

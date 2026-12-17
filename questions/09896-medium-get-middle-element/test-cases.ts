@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<GetMiddleElement<[]>, []>>,
@@ -8,6 +8,6 @@ type cases = [
   Expect<Equal<GetMiddleElement<[() => number, '3', [3, 4], 5]>, ['3', [3, 4]]>>,
   Expect<Equal<GetMiddleElement<[() => string, () => number]>, [() => string, () => number]>>,
   Expect<Equal<GetMiddleElement<[never]>, [never]>>,
-]
+];
 // @ts-expect-error
-type error = GetMiddleElement<1, 2, 3>
+type error = GetMiddleElement<1, 2, 3>;

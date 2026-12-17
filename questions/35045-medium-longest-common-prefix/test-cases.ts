@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<LongestCommonPrefix<['flower', 'flow', 'flight']>, 'fl'>>,
@@ -14,4 +14,4 @@ type cases = [
   Expect<Equal<LongestCommonPrefix<['abc', 'abcd', 'abcde']>, 'abc'>>,
   Expect<Equal<LongestCommonPrefix<[' ', ' ', ' ']>, ' '>>,
   Expect<Equal<LongestCommonPrefix<['type-challenges', 'type-hero', 'typescript']>, 'type'>>,
-]
+];

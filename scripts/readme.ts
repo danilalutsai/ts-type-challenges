@@ -1,11 +1,11 @@
-import path from 'node:path'
-import process from 'node:process'
-import fs from 'fs-extra'
-import type { SupportedLocale } from './locales'
-import { defaultLocale, f, supportedLocales, t } from './locales'
-import { loadQuizzes, resolveInfo } from './loader'
-import { toAnswerShort, toNearborREADME, toPlayShort, toQuizREADME, toSolutionsShort } from './toUrl'
-import type { Quiz, QuizMetaInfo } from './types'
+import path from 'node:path';
+import process from 'node:process';
+import fs from 'fs-extra';
+import type { SupportedLocale } from './locales';
+import { defaultLocale, f, supportedLocales, t } from './locales';
+import { loadQuizzes, resolveInfo } from './loader';
+import { toAnswerShort, toNearborREADME, toPlayShort, toQuizREADME, toSolutionsShort } from './toUrl';
+import type { Quiz, QuizMetaInfo } from './types';
 
 const DifficultyColors: Record<string, string> = {
   warm: 'teal',
@@ -13,7 +13,7 @@ const DifficultyColors: Record<string, string> = {
   medium: 'd9901a',
   hard: 'de3d37',
   extreme: 'b11b8d',
-}
+};
 
 const DifficultyRank = [
   'warm',
@@ -21,7 +21,7 @@ const DifficultyRank = [
   'medium',
   'hard',
   'extreme',
-]
+];
 
 function escapeHtml(unsafe: string) {
   return unsafe
@@ -29,53 +29,53 @@ function escapeHtml(unsafe: string) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;')
+    .replace(/'/g, '&#039;');
 }
 
 function toBadgeURL(label: string, text: string, color: string, args = '') {
-  return `https://img.shields.io/badge/${encodeURIComponent(label.replace(/-/g, '--'))}-${encodeURIComponent(text.replace(/-/g, '--'))}-${color}${args}`
+  return `https://img.shields.io/badge/${encodeURIComponent(label.replace(/-/g, '--'))}-${encodeURIComponent(text.replace(/-/g, '--'))}-${color}${args}`;
 }
 
 function toBadge(label: string, text: string, color: string, args = '') {
-  return `<img src="${toBadgeURL(label, text, color, args)}" alt="${text}"/>`
+  return `<img src="${toBadgeURL(label, text, color, args)}" alt="${text}"/>`;
 }
 
 export function toBadgeLink(url: string, label: string, text: string, color: string, args = '') {
-  return `<a href="${url}" target="_blank">${toBadge(label, text, color, args)}</a> `
+  return `<a href="${url}" target="_blank">${toBadge(label, text, color, args)}</a> `;
 }
 
 export function toPlanTextLink(url: string, _label: string, text: string, _color: string, _args = '') {
-  return `<a href="${url}" target="_blank">${text}</a> `
+  return `<a href="${url}" target="_blank">${text}</a> `;
 }
 
 function toAuthorInfo(author: Partial<QuizMetaInfo['author']> = {}) {
-  return `by ${author.name}${author.github ? ` <a href="https://github.com/${author.github}" target="_blank">@${author.github}</a>` : ''}`
+  return `by ${author.name}${author.github ? ` <a href="https://github.com/${author.github}" target="_blank">@${author.github}</a>` : ''}`;
 }
 
 function toDifficultyBadge(difficulty: string, locale: SupportedLocale) {
-  return toBadge('', t(locale, `difficulty.${difficulty}`), DifficultyColors[difficulty])
+  return toBadge('', t(locale, `difficulty.${difficulty}`), DifficultyColors[difficulty]);
 }
 
 function toDifficultyBadgeInverted(difficulty: string, locale: SupportedLocale, count: number) {
-  return toBadge(t(locale, `difficulty.${difficulty}`), count.toString(), DifficultyColors[difficulty])
+  return toBadge(t(locale, `difficulty.${difficulty}`), count.toString(), DifficultyColors[difficulty]);
 }
 
 function toDifficultyPlainText(difficulty: string, locale: SupportedLocale, count: number) {
-  return `${t(locale, `difficulty.${difficulty}`)} (${count.toString()})`
+  return `${t(locale, `difficulty.${difficulty}`)} (${count.toString()})`;
 }
 
 function toDetailsInnerText(text: string, locale: SupportedLocale) {
-  return `${t(locale, `details.${text}`)}`
+  return `${t(locale, `details.${text}`)}`;
 }
 
 function quizToBadge(quiz: Quiz, locale: string, absolute = false, badge = true) {
-  const fn = badge ? toBadgeLink : toPlanTextLink
+  const fn = badge ? toBadgeLink : toPlanTextLink;
   return fn(
     toQuizREADME(quiz, locale, absolute),
     '',
     `${quiz.no}・${quiz.info[locale]?.title || quiz.info[defaultLocale]?.title}`,
     DifficultyColors[quiz.difficulty],
-  )
+  );
 }
 
 function quizNoToBadges(ids: (string | number)[], quizzes: Quiz[], locale: string, absolute = false) {
@@ -83,40 +83,40 @@ function quizNoToBadges(ids: (string | number)[], quizzes: Quiz[], locale: strin
     .map(i => quizzes.find(q => q.no === Number(i)))
     .filter(Boolean)
     .map(i => quizToBadge(i!, locale, absolute))
-    .join(' ')
+    .join(' ');
 }
 
 function getAllTags(quizzes: Quiz[], locale: string) {
-  const set = new Set<string>()
+  const set = new Set<string>();
   for (const quiz of quizzes) {
-    const info = resolveInfo(quiz, locale)
+    const info = resolveInfo(quiz, locale);
     for (const tag of (info?.tags || []))
-      set.add(tag)
+      set.add(tag);
   }
-  return Array.from(set).sort()
+  return Array.from(set).sort();
 }
 
 function getQuizzesByTag(quizzes: Quiz[], locale: string, tag: string) {
   return quizzes.filter((quiz) => {
-    const info = resolveInfo(quiz, locale)
-    return !!info.tags?.includes(tag)
-  })
+    const info = resolveInfo(quiz, locale);
+    return !!info.tags?.includes(tag);
+  });
 }
 
 async function insertInfoReadme(filepath: string, quiz: Quiz, locale: SupportedLocale, quizzes: Quiz[]) {
   if (!fs.existsSync(filepath))
-    return
-  let text = await fs.readFile(filepath, 'utf-8')
+    return;
+  let text = await fs.readFile(filepath, 'utf-8');
   /* eslint-disable prefer-template */
 
   if (!text.match(/<!--info-header-start-->[\s\S]*<!--info-header-end-->/))
-    text = `<!--info-header-start--><!--info-header-end-->\n\n${text}`
+    text = `<!--info-header-start--><!--info-header-end-->\n\n${text}`;
   if (!text.match(/<!--info-footer-start-->[\s\S]*<!--info-footer-end-->/))
-    text = `${text}\n\n<!--info-footer-start--><!--info-footer-end-->`
+    text = `${text}\n\n<!--info-footer-start--><!--info-footer-end-->`;
 
-  const info = resolveInfo(quiz, locale)
+  const info = resolveInfo(quiz, locale);
 
-  const availableLocales = supportedLocales.filter(l => l !== locale).filter(l => !!quiz.readme[l])
+  const availableLocales = supportedLocales.filter(l => l !== locale).filter(l => !!quiz.readme[l]);
 
   text = text
     .replace(
@@ -138,69 +138,69 @@ async function insertInfoReadme(filepath: string, quiz: Quiz, locale: SupportedL
       + toBadgeLink(toSolutionsShort(quiz.no), '', t(locale, 'badge.checkout-solutions'), 'de5a77', '?logo=awesome-lists&logoColor=white')
       + (Array.isArray(info.related) && info.related.length ? `<hr><h3>${t(locale, 'readme.related-challenges')}</h3>${quizNoToBadges(info.related, quizzes, locale, true)}` : '')
       + '<!--info-footer-end-->',
-    )
+    );
 
   /* eslint-enable prefer-template */
 
-  await fs.writeFile(filepath, text, 'utf-8')
+  await fs.writeFile(filepath, text, 'utf-8');
 }
 
 async function updateIndexREADME(quizzes: Quiz[]) {
   // update index README
   for (const locale of supportedLocales) {
-    const filepath = path.resolve(__dirname, '..', f('README', locale, 'md'))
+    const filepath = path.resolve(__dirname, '..', f('README', locale, 'md'));
 
-    let challengesREADME = ''
-    let prev = ''
+    let challengesREADME = '';
+    let prev = '';
 
     // difficulty
-    const quizzesByDifficulty = [...quizzes].sort((a, b) => DifficultyRank.indexOf(a.difficulty) - DifficultyRank.indexOf(b.difficulty))
+    const quizzesByDifficulty = [...quizzes].sort((a, b) => DifficultyRank.indexOf(a.difficulty) - DifficultyRank.indexOf(b.difficulty));
 
     for (const quiz of quizzesByDifficulty) {
       if (prev !== quiz.difficulty)
-        challengesREADME += `${prev ? '<br><br>' : ''}${toDifficultyBadgeInverted(quiz.difficulty, locale, quizzesByDifficulty.filter(q => q.difficulty === quiz.difficulty).length)}<br>`
+        challengesREADME += `${prev ? '<br><br>' : ''}${toDifficultyBadgeInverted(quiz.difficulty, locale, quizzesByDifficulty.filter(q => q.difficulty === quiz.difficulty).length)}<br>`;
 
-      challengesREADME += quizToBadge(quiz, locale)
+      challengesREADME += quizToBadge(quiz, locale);
 
-      prev = quiz.difficulty
+      prev = quiz.difficulty;
     }
 
     // by tags
-    challengesREADME += `<br><details><summary>${toDetailsInnerText('by-tags', locale)}</summary><br><table><tbody>`
-    const tags = getAllTags(quizzes, locale)
+    challengesREADME += `<br><details><summary>${toDetailsInnerText('by-tags', locale)}</summary><br><table><tbody>`;
+    const tags = getAllTags(quizzes, locale);
     for (const tag of tags) {
-      challengesREADME += `<tr><td>${toBadge('', `#${tag}`, '999')}</td><td>`
+      challengesREADME += `<tr><td>${toBadge('', `#${tag}`, '999')}</td><td>`;
       getQuizzesByTag(quizzesByDifficulty, locale, tag)
         .forEach((quiz) => {
-          challengesREADME += quizToBadge(quiz, locale)
-        })
-      challengesREADME += '</td></tr>'
+          challengesREADME += quizToBadge(quiz, locale);
+        });
+      challengesREADME += '</td></tr>';
     }
-    challengesREADME += '<tr><td><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td><td></td></tr>'
-    challengesREADME += '</tbody></table></details>'
+    challengesREADME += '<tr><td><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></td><td></td></tr>';
+    challengesREADME += '</tbody></table></details>';
 
     // by plain text
-    prev = ''
-    challengesREADME += `<br><details><summary>${toDetailsInnerText('by-plain-text', locale)}</summary><br>`
+    prev = '';
+    challengesREADME += `<br><details><summary>${toDetailsInnerText('by-plain-text', locale)}</summary><br>`;
     for (const quiz of quizzesByDifficulty) {
       if (prev !== quiz.difficulty)
-        challengesREADME += `${prev ? '</ul>' : ''}<h3>${toDifficultyPlainText(quiz.difficulty, locale, quizzesByDifficulty.filter(q => q.difficulty === quiz.difficulty).length)}</h3><ul>`
-      challengesREADME += `<li>${quizToBadge(quiz, locale, false, false)}</li>`
-      prev = quiz.difficulty
+        challengesREADME += `${prev ? '</ul>' : ''}<h3>${toDifficultyPlainText(quiz.difficulty, locale, quizzesByDifficulty.filter(q => q.difficulty === quiz.difficulty).length)}</h3><ul>`;
+      challengesREADME += `<li>${quizToBadge(quiz, locale, false, false)}</li>`;
+      prev = quiz.difficulty;
     }
-    challengesREADME += '</ul></details><br>'
+    challengesREADME += '</ul></details><br>';
 
-    let readme = await fs.readFile(filepath, 'utf-8')
+    let readme = await fs.readFile(filepath, 'utf-8');
     readme = readme.replace(
       /<!--challenges-start-->[\s\S]*<!--challenges-end-->/m,
       `<!--challenges-start-->\n${challengesREADME}\n<!--challenges-end-->`,
-    )
-    await fs.writeFile(filepath, readme, 'utf-8')
+    );
+    await fs.writeFile(filepath, readme, 'utf-8');
   }
 }
 
 async function updateQuestionsREADME(quizzes: Quiz[]) {
-  const questionsDir = path.resolve(__dirname, '../questions')
+  const questionsDir = path.resolve(__dirname, '../questions');
 
   // update each questions' readme
   for (const quiz of quizzes) {
@@ -214,27 +214,27 @@ async function updateQuestionsREADME(quizzes: Quiz[]) {
         quiz,
         locale,
         quizzes,
-      )
+      );
     }
   }
 }
 
 export async function updateREADMEs(type?: 'quiz' | 'index') {
-  const quizzes = await loadQuizzes()
-  quizzes.sort((a, b) => a.no - b.no)
+  const quizzes = await loadQuizzes();
+  quizzes.sort((a, b) => a.no - b.no);
 
   if (type === 'quiz') {
-    await updateQuestionsREADME(quizzes)
+    await updateQuestionsREADME(quizzes);
   }
   else if (type === 'index') {
-    await updateIndexREADME(quizzes)
+    await updateIndexREADME(quizzes);
   }
   else {
     await Promise.all([
       updateIndexREADME(quizzes),
       updateQuestionsREADME(quizzes),
-    ])
+    ]);
   }
 }
 
-updateREADMEs(process.argv.slice(2)[0] as any)
+updateREADMEs(process.argv.slice(2)[0] as any);

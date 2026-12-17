@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<(
@@ -15,13 +15,13 @@ type cases = [
     `>
   ), (
     {
-      nil: null
+      nil: null;
       c: [true, false, 'hello', {
-        a: 'b'
-        b: false
-      }]
-      b: false
-      a: 'b'
+        a: 'b';
+        b: false;
+      }];
+      b: false;
+      a: 'b';
     }
 
   )>>,
@@ -46,7 +46,7 @@ type cases = [
       }`>
   ), (
     {
-      'hello\r\n\b\f': 'world'
+      'hello\r\n\b\f': 'world';
     }
   )
   >>,
@@ -56,4 +56,4 @@ type cases = [
   Expect<Equal<Parse<`{ "hello
   
   world": 123 }`>, never>>,
-]
+];

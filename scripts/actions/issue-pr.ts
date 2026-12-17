@@ -1,12 +1,12 @@
-import YAML from 'js-yaml'
-import slug from 'limax'
-import { PushCommit } from '@type-challenges/octokit-create-pull-request'
-import type { Action, Context, Github, Quiz } from '../types'
-import { t } from '../locales'
-import { toPlaygroundUrl } from '../toUrl'
-import { toBadgeLink } from '../readme'
-import { resolveFilePath } from '../utils/resolve'
-import { formatToCode } from './utils/formatToCode'
+import YAML from 'js-yaml';
+import slug from 'limax';
+import { PushCommit } from '@type-challenges/octokit-create-pull-request';
+import type { Action, Context, Github, Quiz } from '../types';
+import { t } from '../locales';
+import { toPlaygroundUrl } from '../toUrl';
+import { toBadgeLink } from '../readme';
+import { resolveFilePath } from '../utils/resolve';
+import { formatToCode } from './utils/formatToCode';
 
 const Messages = {
   'en': {
@@ -37,43 +37,43 @@ const Messages = {
     issue_invalid_reply: 'Failed to parse the issue, please follow the template.',
     pr_auto_translate_tips: 'Auto translated by Google Translate',
   },
-}
+};
 
-export const getOthers = <A, B>(condition: boolean, a: A, b: B): A | B => condition ? a : b
+export const getOthers = <A, B>(condition: boolean, a: A, b: B): A | B => condition ? a : b;
 
 const action: Action = async (github, context, core) => {
-  const payload = context.payload || {}
-  const issue = payload.issue
-  const no = context.issue.number
+  const payload = context.payload || {};
+  const issue = payload.issue;
+  const no = context.issue.number;
 
   if (!issue)
-    return
+    return;
 
   const labels: string[] = (issue.labels || [])
     .map((i: any) => i && i.name)
-    .filter(Boolean)
+    .filter(Boolean);
 
   // create pr for new challenge
   if (labels.includes('new-challenge')) {
-    const locale = labels.includes('ja') ? 'ja' : labels.includes('zh-CN') ? 'zh-CN' : 'en'
+    const locale = labels.includes('ja') ? 'ja' : labels.includes('zh-CN') ? 'zh-CN' : 'en';
 
-    const body = issue.body || ''
-    const infoRaw = getCodeBlock(body, Messages[locale].info, 'yaml')
-    const template = getCodeBlock(body, Messages[locale].template, 'ts')
-    const tests = getCodeBlock(body, Messages[locale].tests, 'ts')
-    const question = getCommentRange(body, 'question')
+    const body = issue.body || '';
+    const infoRaw = getCodeBlock(body, Messages[locale].info, 'yaml');
+    const template = getCodeBlock(body, Messages[locale].template, 'ts');
+    const tests = getCodeBlock(body, Messages[locale].tests, 'ts');
+    const question = getCommentRange(body, 'question');
 
-    let info: any
+    let info: any;
 
     try {
-      info = YAML.load(infoRaw || '')
+      info = YAML.load(infoRaw || '');
     }
     catch {
-      info = null
+      info = null;
     }
 
-    core.info('-----Playload-----')
-    core.info(JSON.stringify(context.payload, null, 2))
+    core.info('-----Playload-----');
+    core.info(JSON.stringify(context.payload, null, 2));
 
     // invalid issue
     if (!question || !template || !tests || !info) {
@@ -81,24 +81,24 @@ const action: Action = async (github, context, core) => {
         github,
         context,
         Messages[locale].issue_invalid_reply,
-      )
-      return
+      );
+      return;
     }
 
     const { data: user } = await github.rest.users.getByUsername({
       username: issue.user.login,
-    })
+    });
 
     // allow user to override the author info when filled in the Issue
     if (!info.author) {
-      info.author = info.author || {}
-      info.author.github = issue.user.login
+      info.author = info.author || {};
+      info.author.github = issue.user.login;
       if (user)
-        info.author.name = user.name
+        info.author.name = user.name;
     }
 
-    core.info(`user: ${JSON.stringify(user)}`)
-    core.info(`info: ${JSON.stringify(info)}`)
+    core.info(`user: ${JSON.stringify(user)}`);
+    core.info(`info: ${JSON.stringify(info)}`);
 
     const quiz: Quiz = {
       no,
@@ -112,30 +112,30 @@ const action: Action = async (github, context, core) => {
       readme: {
         [locale]: question,
       },
-    }
+    };
 
-    core.info('-----Parsed-----')
-    core.info(JSON.stringify(quiz, null, 2))
+    core.info('-----Parsed-----');
+    core.info(JSON.stringify(quiz, null, 2));
 
     const { data: pulls } = await github.rest.pulls.list({
       owner: context.repo.owner,
       repo: context.repo.repo,
       state: 'open',
-    })
+    });
 
     const existing_pull = pulls.find(
       i => i.user?.login === 'github-actions[bot]' && i.title.startsWith(`#${no} `),
-    )
+    );
 
-    const dir = `questions/${getQuestionFullName(no, info.difficulty, info.title)}`
-    const userEmail = `${user.id}+${user.login}@users.noreply.github.com`
+    const dir = `questions/${getQuestionFullName(no, info.difficulty, info.title)}`;
+    const userEmail = `${user.id}+${user.login}@users.noreply.github.com`;
 
     const files: Record<string, string> = {
       [resolveFilePath(dir, 'info', 'yml', locale)]: `${YAML.dump(info)}\n`,
       [resolveFilePath(dir, 'README', 'md', locale)]: `${question}\n`,
       [`${dir}/template.ts`]: `${template}\n`,
       [`${dir}/test-cases.ts`]: `${tests}\n`,
-    }
+    };
 
     await PushCommit(github, {
       owner: context.repo.owner,
@@ -151,9 +151,9 @@ const action: Action = async (github, context, core) => {
         },
       },
       fresh: !existing_pull,
-    })
+    });
 
-    const playgroundURL = toPlaygroundUrl(formatToCode(quiz, locale), info.tsconfig || {})
+    const playgroundURL = toPlaygroundUrl(formatToCode(quiz, locale), info.tsconfig || {});
 
     const playgroundBadge = toBadgeLink(
       playgroundURL,
@@ -161,24 +161,24 @@ const action: Action = async (github, context, core) => {
       t(locale, 'badge.preview-playground'),
       '3178c6',
       '?logo=typescript&logoColor=white',
-    )
+    );
     const createMessageBody = (prNumber: number) =>
       `${Messages[locale].issue_update_reply.replace(
         '{0}',
         prNumber.toString(),
-      )}\n\n${getTimestampBadge()}  ${playgroundBadge}`
+      )}\n\n${getTimestampBadge()}  ${playgroundBadge}`;
 
     if (existing_pull) {
-      core.info('-----Pull Request Existed-----')
-      core.info(JSON.stringify(existing_pull, null, 2))
+      core.info('-----Pull Request Existed-----');
+      core.info(JSON.stringify(existing_pull, null, 2));
       await updateComment(
         github,
         context,
         createMessageBody(existing_pull.number),
-      )
+      );
     }
     else {
-      core.info('-----Creating PR-----')
+      core.info('-----Creating PR-----');
       const { data: pr } = await github.rest.pulls.create({
         owner: context.repo.owner,
         repo: context.repo.repo,
@@ -187,37 +187,37 @@ const action: Action = async (github, context, core) => {
         title: `#${no} - ${info.title}`,
         body: `This is an auto-generated PR that auto reflect on #${no}, please go to #${no} for discussion or making changes.\n\nCloses #${no}`,
         labels: ['auto-generated'],
-      })
+      });
 
       await github.rest.issues.addLabels({
         owner: context.repo.owner,
         repo: context.repo.repo,
         issue_number: pr.number,
         labels: ['auto-generated'],
-      })
+      });
 
-      core.info('-----Pull Request-----')
-      core.info(JSON.stringify(pr, null, 2))
+      core.info('-----Pull Request-----');
+      core.info(JSON.stringify(pr, null, 2));
 
       if (pr)
-        await updateComment(github, context, createMessageBody(pr.number))
+        await updateComment(github, context, createMessageBody(pr.number));
     }
   }
   else {
-    core.info('No matched labels, skipped')
+    core.info('No matched labels, skipped');
   }
-}
+};
 
 async function updateComment(github: Github, context: Context, body: string) {
   const { data: comments } = await github.rest.issues.listComments({
     issue_number: context.issue.number,
     owner: context.repo.owner,
     repo: context.repo.repo,
-  })
+  });
 
   const existing_comment = comments.find(
     i => i.user?.login === 'github-actions[bot]',
-  )
+  );
 
   if (existing_comment) {
     return await github.rest.issues.updateComment({
@@ -226,7 +226,7 @@ async function updateComment(github: Github, context: Context, body: string) {
       owner: context.repo.owner,
       repo: context.repo.repo,
       body,
-    })
+    });
   }
   else {
     return await github.rest.issues.createComment({
@@ -234,39 +234,39 @@ async function updateComment(github: Github, context: Context, body: string) {
       owner: context.repo.owner,
       repo: context.repo.repo,
       body,
-    })
+    });
   }
 }
 
 function getCodeBlock(text: string, title: string, lang = 'ts') {
   const regex = new RegExp(
     `## ${title}[\\s\\S]*?\`\`\`${lang}([\\s\\S]*?)\`\`\``,
-  )
-  const match = text.match(regex)
+  );
+  const match = text.match(regex);
   if (match && match[1])
-    return match[1].toString().trim()
-  return null
+    return match[1].toString().trim();
+  return null;
 }
 
 function getCommentRange(text: string, key: string) {
-  const regex = new RegExp(`<!--${key}-start-->([\\s\\S]*?)<!--${key}-end-->`)
-  const match = text.match(regex)
+  const regex = new RegExp(`<!--${key}-start-->([\\s\\S]*?)<!--${key}-end-->`);
+  const match = text.match(regex);
   if (match && match[1])
-    return match[1].toString().trim()
-  return null
+    return match[1].toString().trim();
+  return null;
 }
 
 function getTimestampBadge() {
   return `![${new Date().toISOString()}](https://img.shields.io/date/${Math.round(
     +new Date() / 1000,
-  )}?color=green&label=)`
+  )}?color=green&label=)`;
 }
 
 export function getQuestionFullName(no: number, difficulty: string, title: string) {
   return `${String(no).padStart(5, '0')}-${difficulty}-${slug(
     title.replace(/\./g, '-').replace(/<.*>/g, ''),
     { tone: false },
-  )}`
+  )}`;
 }
 
-export default action
+export default action;

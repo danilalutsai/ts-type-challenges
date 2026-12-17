@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   // Raw string -> encoded string
@@ -6,4 +6,4 @@ type cases = [
 
   // Encoded string -> decoded string
   Expect<Equal<RLE.Decode<'3AB2C6XY'>, 'AAABCCXXXXXXY'>>,
-]
+];

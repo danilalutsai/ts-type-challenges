@@ -1,4 +1,4 @@
-import type { Equal, Expect } from '@type-challenges/utils'
+import type { Equal, Expect } from '@type-challenges/utils';
 
 type cases = [
   Expect<Equal<All<[1, 1, 1], 1>, true>>,
@@ -16,4 +16,4 @@ type cases = [
   Expect<Equal<All<[any], unknown>, false>>,
   Expect<Equal<All<[unknown], any>, false>>,
   Expect<Equal<All<[1, 1, 2], 1 | 2>, false>>,
-]
+];

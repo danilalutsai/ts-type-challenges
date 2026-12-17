@@ -1,4 +1,4 @@
-import type { Alike, Equal, Expect, ExpectFalse, IsAny, NotEqual } from './index'
+import type { Alike, Equal, Expect, ExpectFalse, IsAny, NotEqual } from './index';
 
 type cases = [
   /* Expect */
@@ -30,6 +30,6 @@ type cases = [
   ExpectFalse<IsAny<1>>,
 
   /* Alike */
-  Expect<Alike<{ a: 1 } & { b: 2 }, { a: 1, b: 2 }>>,
-  ExpectFalse<Equal<{ a: 1 } & { b: 2 }, { a: 1, b: 2 }>>,
-]
+  Expect<Alike<{ a: 1 } & { b: 2 }, { a: 1; b: 2 }>>,
+  ExpectFalse<Equal<{ a: 1 } & { b: 2 }, { a: 1; b: 2 }>>,
+];
