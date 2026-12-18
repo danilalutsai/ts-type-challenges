@@ -1,5 +1,7 @@
 import type { Equal, Expect } from '@type-challenges/utils';
 
+type MyReturnType<T> = T extends (...args: never[]) => infer R ? R : never;
+
 type cases = [
   Expect<Equal<string, MyReturnType<() => string>>>,
   Expect<Equal<123, MyReturnType<() => 123>>>,
